@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="stylesheet.css" />
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>To-Do List</h1>
+    <input type="text" id="taskInput" placeholder="Enter a task" />
+    <button onclick="addTask()">Add Task</button>
+    <ul id="taskList"></ul>
+  </div>
+
+
+
+  <script>
+
+    let taskList = JSON.parse(localStorage.getItem("tasks")) || [];
+
+
+
+    function addTask() {
+      const taskInput = document.getElementById("taskInput");
+
+      const task = taskInput.value.trim();
+
+      if (task !== "") {
+
+        taskList.push({ text: task, done: false });
+
+        taskInput.value = "";
+        
+        updateList();
+      }
+
+    }
+
+    function updateList() {
+      const ul = document.getElementById("taskList");
+
+      ul.innerHTML = "";
+
+      taskList.forEach((task, index) => {
+
+        const li = document.createElement("li");
+
+        li.className = task.done ? "done" : "";
+
+        li.innerHTML = `
+      ${task.text}
+      <span>
+        <button onclick="toggleDone(${index})">DONE</button>
+        <button onclick="deleteTask(${index})">DELETE</button>
+      </span>
+    `;
+
+        ul.appendChild(li);
+      });
+
+      localStorage.setItem("tasks", JSON.stringify(taskList));
+    }
+
+
+
+
+
+
+    function toggleDone(index) {
+      taskList[index].done = !taskList[index].done;
+      updateList();
+    }
+
+
+
+
+
+    function deleteTask(index) {
+      taskList.splice(index, 1);
+      updateList();
+    }
+
+
+
+
+
+    updateList(); // Initialize list on load
+
+  </script>
+</body>
+
+</html>

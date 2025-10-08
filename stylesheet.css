@@ -1,0 +1,32 @@
+
+    body {
+  font-family: sans-serif;
+  background: #f0f0f0;
+  padding: 20px;
+}
+.container {
+  max-width: 400px;
+  background: white;
+  margin: auto;
+  padding: 20px;
+  border-radius: 10px;
+}
+input {
+  width: 70%;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+button {
+  padding: 10px;
+}
+li {
+  list-style: none;
+  background: #e0e0e0;
+  margin-top: 5px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+li.done {
+  text-decoration: line-through;
+}
